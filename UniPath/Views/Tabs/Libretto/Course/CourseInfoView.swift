@@ -137,6 +137,7 @@ struct CourseInfoView: View {
             .sheet(isPresented: $showingEditCourseSheet) {
                 EditCourseView(course: currentCourse, career: $career)
             }
+            
             .alert("Eliminare il corso?", isPresented: $showingDeleteConfirmation) {
                 Button("Annulla", role: .cancel) { }
                 

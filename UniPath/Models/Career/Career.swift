@@ -8,6 +8,7 @@
 import Foundation
 
 struct Career: Codable {
+    
     var fullName: String
     var email: String
     var matricola: String
@@ -18,6 +19,7 @@ struct Career: Codable {
     var honorValue: Double
     var major: String
     var finalExam: FinalExam?
+    var internships: [Internship]
     
     init(
         fullName: String = "",
@@ -29,7 +31,8 @@ struct Career: Codable {
         degreeType: DegreeType = .bachelor,
         courses: [Course] = [],
         honorValue: Double = 30.0,
-        finalExam: FinalExam? = nil
+        finalExam: FinalExam? = nil,
+        internships: [Internship] = []
     ) {
         self.fullName = fullName
         self.email = email
@@ -41,6 +44,7 @@ struct Career: Codable {
         self.honorValue = honorValue
         self.major = major
         self.finalExam = finalExam
+        self.internships = internships
     }
     
     var duration: Int {

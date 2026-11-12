@@ -11,6 +11,7 @@ struct CareerStatistics {
     let courses: [Course]
     let honorValue: Double
     let finalExam: FinalExam?
+    let internships: [Internship]
 
     var completedCFU: Int {
         var totalCFU = 0
@@ -27,6 +28,12 @@ struct CareerStatistics {
             }
         }
 
+        for internship in internships {
+            if internship.status == .completed{
+                totalCFU += internship.cfu
+            }
+        }
+        
         return totalCFU
     }
 

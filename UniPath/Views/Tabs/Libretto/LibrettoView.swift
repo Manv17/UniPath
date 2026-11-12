@@ -19,6 +19,8 @@ struct LibrettoView: View {
     
     @State private var showingAddFinalExam = false
     
+    @State private var showingAddInternship = false
+    
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -26,7 +28,7 @@ struct LibrettoView: View {
                     
                     filterPicker
                     
-                    if filteredCourses.isEmpty && !showFinalExam{
+                    if filteredCourses.isEmpty && !showFinalExam && filteredInternships.isEmpty {
                         
                         ContentUnavailableView(
                             "Nessun corso",
@@ -43,6 +45,15 @@ struct LibrettoView: View {
                                 CourseInfoView(course: course, career: $career)
                             } label: {
                                 CourseRow(course: course, career: $career)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        
+                        ForEach(filteredInternships){ internship in
+                            NavigationLink{
+                                InternshipInfoView(internship: internship, career: $career)
+                            } label:{
+                                InternshipRow(internship: internship, career: $career)
                             }
                             .buttonStyle(.plain)
                         }
@@ -188,6 +199,10 @@ struct LibrettoView: View {
                             }
                         }
                         
+                        Button("Tirocinio"){
+                            showingAddInternship = true
+                        }
+                        
                     } label: {
                         Image(systemName: "plus")
                     }
@@ -203,6 +218,10 @@ struct LibrettoView: View {
             
             .sheet(isPresented: $showingAddFinalExam) {
                 AddFinalExamView(career: $career)
+            }
+            
+            .sheet(isPresented: $showingAddInternship) {
+                AddInternshipView(career: $career)
             }
         }
     }
@@ -283,6 +302,29 @@ struct LibrettoView: View {
 
         case .toDo:
             return !finalExam.isCompleted
+        }
+    }
+    
+    private var filteredInternships: [Internship] {
+        switch selectedFilter {
+
+        case .all:
+            return career.internships
+
+        case .completed:
+            return career.internships.filter { internship in
+                internship.status == .completed
+            }
+
+        case .planned:
+            return career.internships.filter { internship in
+                internship.status == .planned
+            }
+
+        case .toDo:
+            return career.internships.filter { internship in
+                internship.status == .toDo
+            }
         }
     }
 }
