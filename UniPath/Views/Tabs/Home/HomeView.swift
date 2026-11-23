@@ -8,28 +8,36 @@
 import SwiftUI
 
 struct HomeView: View {
-
+    
     let career: Career
-
+    
     var body: some View {
-
+        
         let statistics = CareerStatistics(courses: career.courses, honorValue: career.honorValue, finalExam: career.finalExam, internships: career.internships)
-
+        
         NavigationStack {
             ScrollView {
-
+                
                 VStack(spacing: 16) {
-
-                    StatisticLargeCard(
-                        title: "Media ponderata",
-                        color: .blue,
-                        value: statistics.weightedAverage ?? 0,
-                        maxValue: 30,
-                        minValue: 18
-                    )
-
+                    
+                    NavigationLink {
+                        GPAChartView(
+                            gpaPoints: statistics.weightedAverageTrend,
+                            avg: statistics.weightedAverage ?? 0
+                        )
+                    } label: {
+                        StatisticLargeCard(
+                            title: "Media ponderata",
+                            color: .blue,
+                            value: statistics.weightedAverage ?? 0,
+                            maxValue: 30,
+                            minValue: 18
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    
                     HStack(spacing: 12) {
-
+                        
                         StatisticSmallCard(
                             title: "CFU",
                             color: .teal,
@@ -37,7 +45,7 @@ struct HomeView: View {
                             maxValue: career.degreeType.defaultTotalCFU,
                             minValue: 0
                         )
-
+                        
                         StatisticSmallCard(
                             title: "Base di laurea",
                             color: .indigo,
@@ -61,6 +69,6 @@ struct HomeView: View {
 #Preview {
     HomeView(career: Career(
         fullName: "Mario Rossi"
-        )
+    )
     )
 }
