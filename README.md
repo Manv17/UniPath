@@ -40,3 +40,13 @@ The project is currently under active development and is being built from scratc
 - [ ] GPA history chart
 - [ ] Grade simulator
 - [ ] Graduation score simulator
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/Onboarding.webp" width="18%">
+  <img src="docs/screenshots/Home.webp" width="18%">
+  <img src="docs/screenshots/Libretto.webp" width="18%">
+  <img src="docs/screenshots/New_course.webp" width="18%">
+  <img src="docs/screenshots/WeightedAVG_chart.webp" width="18%">
+</p>
