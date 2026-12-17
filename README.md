@@ -43,12 +43,10 @@ The project is currently under active development and is being built from scratc
 
 ## Screenshots
 
-## Screenshots
-
 <p align="center">
-  <img src="docs/screenshots/Welcome%20screen.png" width="18%">
-  <img src="docs/screenshots/Academic%20dashboard.webp" width="18%">
-  <img src="docs/screenshots/Academic%20records.webp" width="18%">
-  <img src="docs/screenshots/Interactive%20grade%20analytics.webp" width="18%">
-  <img src="docs/screenshots/Course%20management.webp" width="18%">
+  <img src="docs/screenshots/Welcome%20screen.PNG" width="18%" alt="Welcome screen">
+  <img src="docs/screenshots/Academic%20dashboard.PNG" width="18%" alt="Academic dashboard">
+  <img src="docs/screenshots/Academic%20records.PNG" width="18%" alt="Academic records">
+  <img src="docs/screenshots/Interactive%20grade%20analytics.PNG" width="18%" alt="Interactive grade analytics">
+  <img src="docs/screenshots/Course%20management.PNG" width="18%" alt="Course management">
 </p>
