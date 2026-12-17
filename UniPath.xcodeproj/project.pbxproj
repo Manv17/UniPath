@@ -18,6 +18,7 @@
 
 /* Begin PBXFileReference section */
 		B29454B1304C7377008BCBF3 /* UniPath.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = UniPath.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2BE670430D46531002BF1FC /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		B2EA94DF30559F0C009C796A /* UniPathTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UniPathTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B2EA94EA3055A169009C796A /* UniPathTests */ = {isa = PBXFileReference; lastKnownFileType = folder; path = UniPathTests; sourceTree = "<group>"; };
 		B2EA94EB3055A1B7009C796A /* UniPathTests.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = UniPathTests.xctestplan; sourceTree = "<group>"; };
@@ -27,6 +28,11 @@
 		B29454B3304C7377008BCBF3 /* UniPath */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = UniPath;
+			sourceTree = "<group>";
+		};
+		B2BE671A30D465B3002BF1FC /* docs */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = docs;
 			sourceTree = "<group>";
 		};
 		B2EA94E030559F0C009C796A /* UniPathTests */ = {
@@ -62,6 +68,8 @@
 				B29454B3304C7377008BCBF3 /* UniPath */,
 				B2EA94E030559F0C009C796A /* UniPathTests */,
 				B29454B2304C7377008BCBF3 /* Products */,
+				B2BE670430D46531002BF1FC /* README.md */,
+				B2BE671A30D465B3002BF1FC /* docs */,
 			);
 			sourceTree = "<group>";
 		};
@@ -91,6 +99,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				B29454B3304C7377008BCBF3 /* UniPath */,
+				B2BE671A30D465B3002BF1FC /* docs */,
 			);
 			name = UniPath;
 			packageProductDependencies = (
