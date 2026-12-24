@@ -16,9 +16,15 @@ struct StatisticSmallCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text(title)
-                .font(.headline)
-                .fontWeight(.semibold)
+            HStack {
+                Text(title)
+                    .font(.headline)
+                    .fontWeight(.semibold)
+                
+                Spacer()
+                
+                Image(systemName: "chevron.right")
+            }
 
             VStack(alignment: .leading, spacing: 20) {
                 ProgressRing(

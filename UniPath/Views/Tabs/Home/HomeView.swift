@@ -13,7 +13,7 @@ struct HomeView: View {
     
     var body: some View {
         
-        let statistics = CareerStatistics(courses: career.courses, honorValue: career.honorValue, finalExam: career.finalExam, internships: career.internships)
+        let statistics = CareerStatistics(courses: career.courses, honorValue: career.honorValue, finalExam: career.finalExam, internships: career.internships, enrollmentYear: career.enrollmentYear, currentAcademicYear: career.currentAccademicYear)
         
         NavigationStack {
             ScrollView {
@@ -38,13 +38,18 @@ struct HomeView: View {
                     
                     HStack(spacing: 12) {
                         
-                        StatisticSmallCard(
-                            title: "CFU",
-                            color: .teal,
-                            value: statistics.completedCFU,
-                            maxValue: career.degreeType.defaultTotalCFU,
-                            minValue: 0
-                        )
+                        NavigationLink {
+                            CFUChartView(cfuPoints: statistics.semesterCFUTrend, cfu: statistics.completedCFU, totalCFU: career.degreeType.defaultTotalCFU, avgCFU: statistics.averageCFUPerSemester)
+                        } label: {
+                            StatisticSmallCard(
+                                title: "CFU",
+                                color: .teal,
+                                value: statistics.completedCFU,
+                                maxValue: career.degreeType.defaultTotalCFU,
+                                minValue: 0
+                            )
+                        }
+                        .buttonStyle(.plain)
                         
                         StatisticSmallCard(
                             title: "Base di laurea",
@@ -68,7 +73,16 @@ struct HomeView: View {
 
 #Preview {
     HomeView(career: Career(
-        fullName: "Mario Rossi"
+        fullName: "Mario Rossi",
+        enrollmentYear: 2022,
+        courses: [Course(name: "Prova", cfu: 2, type: .graded, year: 1, semester: .first, status: .completed, date: Date.now, grade: 18),
+                  Course(name: "Biologia", cfu: 9, type: .graded, year: 2, semester: .second, status: .completed, date: Calendar.current.date(
+                    from: DateComponents(
+                        year: 2026,
+                        month: 10,
+                        day: 15
+                    )
+                  ),grade: 25)]
     )
     )
 }

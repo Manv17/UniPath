@@ -8,10 +8,13 @@
 import Foundation
 
 struct CareerStatistics {
+    
     let courses: [Course]
     let honorValue: Double
     let finalExam: FinalExam?
     let internships: [Internship]
+    let enrollmentYear : Int
+    let currentAcademicYear: Int
     
     var completedCFU: Int {
         var totalCFU = 0
@@ -117,5 +120,162 @@ struct CareerStatistics {
         }
         
         return trend
+    }
+    
+    private func findSemesterIndex(
+        year: Int,
+        semester: CourseSemester,
+        trend: [SemesterCFUDataPoint]
+    ) -> Int? {
+        
+        for index in 0..<trend.count {
+            
+            let datapoint = trend[index]
+            
+            if datapoint.year == year &&
+                datapoint.semester == semester {
+                
+                return index
+            }
+        }
+        
+        return nil
+    }
+    
+    private func academicPeriod(from date: Date) -> (year: Int, semester: CourseSemester) {
+        
+        let calendar = Calendar.current
+        
+        let calendarYear = calendar.component(.year, from: date)
+        let month = calendar.component(.month, from: date)
+        
+        let academicYearStart: Int
+        
+        if month >= AcademicCalendar.firstSemesterStartMonth {
+            academicYearStart = calendarYear
+        } else {
+            academicYearStart = calendarYear - 1
+        }
+        
+        let studyYear = academicYearStart - enrollmentYear + 1
+        
+        let semester: CourseSemester
+        
+        if month >= AcademicCalendar.firstSemesterStartMonth || month < AcademicCalendar.secondSemesterStartMonth {
+            semester = .first
+        } else {
+            semester = .second
+        }
+        
+        return (studyYear, semester)
+    }
+    
+    var semesterCFUTrend: [SemesterCFUDataPoint] {
+        
+        var trend: [SemesterCFUDataPoint] = []
+        let currentPeriod = academicPeriod(from: Date())
+        
+        // creazione dei semestri
+        for year in 1...currentAcademicYear {
+            
+            trend.append(
+                SemesterCFUDataPoint(year: year, semester: .first, cfu: 0)
+            )
+            
+            if year < currentAcademicYear || currentPeriod.semester == .second {
+                trend.append(
+                    SemesterCFUDataPoint(
+                        year: year,
+                        semester: .second,
+                        cfu: 0
+                    )
+                )
+            }
+        }
+        
+        // esami
+        for course in courses {
+            
+            if course.status == .completed {
+                
+                if let date = course.date {
+                    
+                    let period = academicPeriod(from: date)
+                    
+                    let foundIndex = findSemesterIndex(
+                        year: period.year,
+                        semester: period.semester,
+                        trend: trend
+                    )
+                    
+                    if let index = foundIndex {
+                        trend[index].cfu += course.cfu
+                    }
+                }
+            }
+        }
+        
+        // tirocini
+        for internship in internships {
+            
+            if internship.status == .completed {
+                
+                if let date = internship.endDate {
+                    
+                    let period = academicPeriod(from: date)
+                    
+                    let foundIndex = findSemesterIndex(
+                        year: period.year,
+                        semester: period.semester,
+                        trend: trend
+                    )
+                    
+                    if let index = foundIndex {
+                        trend[index].cfu += internship.cfu
+                    }
+                }
+            }
+        }
+        
+        // prova finale
+        if let finalExam = finalExam {
+            
+            if finalExam.isCompleted {
+                
+                if let date = finalExam.date {
+                    
+                    let period = academicPeriod(from: date)
+                    
+                    let foundIndex = findSemesterIndex(
+                        year: period.year,
+                        semester: period.semester,
+                        trend: trend
+                    )
+                    
+                    if let index = foundIndex {
+                        trend[index].cfu += finalExam.cfu
+                    }
+                }
+            }
+        }
+        
+        return trend
+    }
+    
+    var averageCFUPerSemester: Double {
+        
+        let trend = semesterCFUTrend
+        
+        var totalCFU = 0
+        
+        for point in trend {
+            totalCFU += point.cfu
+        }
+        
+        if trend.isEmpty {
+            return 0
+        }
+        
+        return Double(totalCFU) / Double(trend.count)
     }
 }
