@@ -51,13 +51,18 @@ struct HomeView: View {
                         }
                         .buttonStyle(.plain)
                         
-                        StatisticSmallCard(
-                            title: "Base di laurea",
-                            color: .indigo,
-                            value: Int(statistics.graduationBase),
-                            maxValue: 110,
-                            minValue: 66
-                        )
+                        NavigationLink {
+                            GraduationBaseView(graduationBase: statistics.graduationBase, finalExam: career.finalExam, projectedGrade: statistics.projectedGrade)
+                        } label: {
+                            StatisticSmallCard(
+                                title: "Base di laurea",
+                                color: .indigo,
+                                value: Int(statistics.graduationBase),
+                                maxValue: 110,
+                                minValue: 66
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding()

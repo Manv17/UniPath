@@ -122,6 +122,19 @@ struct CareerStatistics {
         return trend
     }
     
+    var projectedGrade: Double {
+        
+        guard let finalExam else {
+            return graduationBase
+        }
+        
+        if finalExam.isCompleted {
+            return min(graduationBase + Double(finalExam.points), 110)
+        } else {
+            return min(graduationBase + Double(finalExam.maxPoints), 110)
+        }
+    }
+    
     private func findSemesterIndex(
         year: Int,
         semester: CourseSemester,
