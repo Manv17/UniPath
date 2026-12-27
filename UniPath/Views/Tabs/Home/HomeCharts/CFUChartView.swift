@@ -59,7 +59,7 @@ struct CFUChartView: View {
                             x: .value("Semestre", point.label),
                             y: .value("CFU", point.cfu)
                         )
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(Color.teal)
                         .cornerRadius(5)
                         .zIndex(1)
                         .annotation(position: .top) {
